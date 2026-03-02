@@ -1,0 +1,206 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Trebuchet MS, sans-serif;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* center content strictly on login page */
+body.login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* dashboard pages should not center content */
+body.dashboard {
+    display: block;
+    padding: 30px;
+}
+
+.dashboard-header {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    padding: 20px 0;
+}
+
+.table-container {
+    margin: 0 auto;
+}
+
+/* Circuit pattern background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(0deg, transparent 24%, rgba(0, 229, 255, 0.05) 25%, rgba(0, 229, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 229, 255, 0.05) 75%, rgba(0, 229, 255, 0.05) 76%, transparent 77%, transparent),
+        linear-gradient(90deg, transparent 24%, rgba(0, 229, 255, 0.05) 25%, rgba(0, 229, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 229, 255, 0.05) 75%, rgba(0, 229, 255, 0.05) 76%, transparent 77%, transparent);
+    background-size: 60px 60px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    background: rgba(15, 20, 40, 0.8);
+    border: 2px solid rgba(0, 229, 255, 0.3);
+    border-radius: 0px;
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.2), inset 0 0 20px rgba(0, 229, 255, 0.05);
+    position: relative;
+    z-index: 2;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+    opacity: 0.6;
+}
+
+.container::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+    opacity: 0.6;
+}
+
+h2 {
+    color: #00e5ff;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.form-group {
+    margin: 20px 0;
+    position: relative;
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0, 229, 255, 0.05);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 0px;
+    color: #00e5ff;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input::placeholder {
+    color: rgba(0, 229, 255, 0.4);
+    letter-spacing: 1px;
+}
+
+input:focus {
+    background: rgba(0, 229, 255, 0.1);
+    border-color: rgba(0, 229, 255, 0.6);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.3), inset 0 0 10px rgba(0, 229, 255, 0.05);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: rgba(0, 229, 255, 0.15);
+    border: 1.5px solid #00e5ff;
+    color: #00e5ff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    margin-top: 10px;
+    position: relative;
+}
+
+button:hover {
+    background: rgba(0, 229, 255, 0.25);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.5), inset 0 0 10px rgba(0, 229, 255, 0.1);
+}
+
+/* specialized button colors */
+.btn-add {
+    background: rgba(0, 200, 0, 0.2);
+    border-color: rgba(0, 200, 0, 0.8);
+    color: #c0ffc0;
+}
+
+.btn-add:hover {
+    background: rgba(0, 200, 0, 0.3);
+    box-shadow: 0 0 20px rgba(0, 200, 0, 0.5);
+}
+
+.btn-delete {
+    background: rgba(200, 0, 0, 0.2);
+    border-color: rgba(200, 0, 0, 0.8);
+    color: #ffb0b0;
+}
+
+.btn-delete:hover {
+    background: rgba(200, 0, 0, 0.3);
+    box-shadow: 0 0 20px rgba(200, 0, 0, 0.5);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.error-message {
+    color: #ff4444;
+    font-size: 12px;
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(255, 68, 68, 0.1);
+    border: 1px solid rgba(255, 68, 68, 0.3);
+    border-radius: 0px;
+    letter-spacing: 0.5px;
+}
+
+/* Floating circuit dot animation */
+.circuit-dot {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: #00e5ff;
+    border-radius: 50%;
+    opacity: 0.5;
+    z-index: 0;
+    animation: float 20s infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px);
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 0.2;
+    }
+}

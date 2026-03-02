@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch localhost",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            "pathMappings": {
+                "D:/Xampp/htdocs/Infosec_lab": "${workspaceFolder}"
+            },
+            "runtimeExecutable": "C:\\Windows\\System32\\cmd.exe",
+            "runtimeArgs": [
+                "/c",
+                "start",
+                "http://localhost/Infosec_lab/login.php?XDEBUG_SESSION_START=1"
+            ]
+        }
+    ]
+}
